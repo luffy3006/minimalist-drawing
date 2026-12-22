@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "minimalist-drawing"
-version = "1.0.0"
+version = "1.0.1"
 description = "Fast, minimalist infinite canvas drawing and scratchpad application for Linux"
 readme = "README.md"
 authors = [{ name = "Archit", email = "luffy3006@users.noreply.github.com" }]

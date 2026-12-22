@@ -30,6 +30,11 @@
   <developer_name>Archit</developer_name>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.1" date="2026-12-22">
+      <description>
+        <p>Fixes image movement after paste and lasso selection.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-10-24">
       <description>
         <p>Initial release of Minimalist Drawing for Linux with standalone binary, Arch PKGBUILD, and Debian package.</p>

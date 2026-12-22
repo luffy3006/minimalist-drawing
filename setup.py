@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="minimalist-drawing",
-    version="1.0.0",
+    version="1.0.1",
     package_dir={"": "src"},
     packages=find_packages(where="src"),
     package_data={"minimalist_drawing": ["assets/*"]},

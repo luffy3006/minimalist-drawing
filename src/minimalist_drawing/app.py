@@ -46,7 +46,7 @@ if autocorrect is None or not hasattr(autocorrect, "recognize"):
 
 
 # --- Robust Updater Module Loader ---
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 updater = None
 try:
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -344,16 +344,27 @@ class RemoveItemCommand(QUndoCommand):
 
 
 class TransformItemsCommand(QUndoCommand):
-    def __init__(self, doc: 'Document', items: list[Item], forward_tx: QTransform, inverse_tx: QTransform):
+    def __init__(
+        self,
+        doc: 'Document',
+        items: list[Item],
+        forward_tx: QTransform,
+        inverse_tx: QTransform,
+        already_applied: bool = False
+    ):
         super().__init__("Transform Selection")
         self.doc = doc
         self.items = list(items)
         self.forward_tx = forward_tx
         self.inverse_tx = inverse_tx
+        self.already_applied = already_applied
 
     def redo(self):
-        for item in self.items:
-            item.apply_transform(self.forward_tx)
+        if self.already_applied:
+            self.already_applied = False
+        else:
+            for item in self.items:
+                item.apply_transform(self.forward_tx)
         self.doc.rebuild_spatial_index()
         self.doc.invalidated.emit()
 
@@ -423,8 +434,14 @@ class Document(QObject):
     def remove_item(self, item: Item):
         self.undo_stack.push(RemoveItemCommand(self, item))
 
-    def transform_items(self, items: list[Item], fwd: QTransform, inv: QTransform):
-        self.undo_stack.push(TransformItemsCommand(self, items, fwd, inv))
+    def transform_items(
+        self,
+        items: list[Item],
+        fwd: QTransform,
+        inv: QTransform,
+        already_applied: bool = False
+    ):
+        self.undo_stack.push(TransformItemsCommand(self, items, fwd, inv, already_applied))
 
     def autocorrect_stroke(self, item: 'StrokeItem', new_path: QPainterPath):
         self.undo_stack.push(AutocorrectStrokeCommand(self, item, new_path))
@@ -818,7 +835,9 @@ class LassoTool:
             if not self.total_transform.isIdentity():
                 inv, ok = self.total_transform.inverted()
                 if ok:
-                    canvas.doc.transform_items(self.selected_items, self.total_transform, inv)
+                    canvas.doc.transform_items(
+                        self.selected_items, self.total_transform, inv, already_applied=True
+                    )
 
         self.mode = "none"
         self.active_handle = None
@@ -1618,9 +1637,6 @@ class DrawingCanvas(QWidget):
         for item in new_items:
             item.apply_transform(offset_tx)
 
-        for item in self.clipboard_items:
-            item.apply_transform(offset_tx)
-
         self.doc.paste_items(new_items)
 
         self.set_tool("lasso")
@@ -2163,7 +2179,7 @@ def main():
     if sys.platform == "win32":
         try:
             import ctypes
-            myappid = "luffy3006.minimalistdrawing.app.1.0.0"
+            myappid = "luffy3006.minimalistdrawing.app.1.0.1"
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(myappid)
         except Exception:
             pass

@@ -2,8 +2,8 @@ import unittest
 import math
 import sys
 from PyQt6.QtWidgets import QApplication
-from PyQt6.QtCore import QPointF, Qt
-from PyQt6.QtGui import QColor, QPainterPath
+from PyQt6.QtCore import QPointF, QSize, Qt
+from PyQt6.QtGui import QColor, QPainterPath, QPixmap
 
 import main
 import autocorrect
@@ -144,6 +144,37 @@ class TestCanvasFeatures(unittest.TestCase):
         # Undo restores canvas
         self.canvas.undo_stroke()
         self.assertEqual(len(self.canvas.doc.items), 1)
+
+    def test_lasso_move_is_applied_once_and_undoable(self):
+        image = main.ImageItem(QPixmap(10, 10), QPointF(10, 20), QSize(30, 40))
+        self.canvas.doc.add_item(image)
+
+        lasso = self.canvas.tools["lasso"]
+        lasso.selected_items = [image]
+        lasso.mode = "move"
+        lasso.press_pt = QPointF(0, 0)
+        lasso.move(self.canvas, QPointF(12, 7), None)
+        lasso.release(self.canvas, QPointF(12, 7), None)
+
+        self.assertEqual(image.pos, QPointF(22, 27))
+        self.canvas.undo_stroke()
+        self.assertEqual(image.pos, QPointF(10, 20))
+        self.canvas.redo_stroke()
+        self.assertEqual(image.pos, QPointF(22, 27))
+
+    def test_pasting_does_not_mutate_clipboard_originals(self):
+        QApplication.clipboard().clear()
+        original = main.ImageItem(QPixmap(10, 10), QPointF(10, 20), QSize(30, 40))
+        self.canvas.clipboard_items = [original]
+
+        self.canvas.paste_selection()
+        self.canvas.paste_selection()
+
+        self.assertEqual(original.pos, QPointF(10, 20))
+        pasted = self.canvas.doc.items
+        self.assertEqual(len(pasted), 2)
+        self.assertEqual(pasted[0].pos, QPointF(40, 50))
+        self.assertEqual(pasted[1].pos, QPointF(40, 50))
 
     def test_window_title_and_clear_button(self):
         window = main.MainWindow()

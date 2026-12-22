@@ -56,8 +56,8 @@ Download pre-compiled binaries and packages directly from the [Releases](https:/
 | **Windows Executable** | Windows 10 / 11 (x64) | [`minimalist-drawing.exe`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing.exe) |
 | **Windows Portable ZIP** | Windows 10 / 11 (x64) | [`minimalist-drawing-windows-x64.zip`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing-windows-x64.zip) |
 | **Linux Standalone Binary** | Any Linux (x86_64) | [`minimalist-drawing`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing) |
-| **Arch Linux Package** | Arch Linux / CachyOS / Manjaro | [`minimalist-drawing-1.0.0-1-any.pkg.tar.zst`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing-1.0.0-1-any.pkg.tar.zst) |
-| **Debian / Ubuntu Package** | Debian / Ubuntu / Linux Mint | [`minimalist-drawing_1.0.0_all.deb`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing_1.0.0_all.deb) |
+| **Arch Linux Package** | Arch Linux / CachyOS / Manjaro | [`minimalist-drawing-1.0.1-1-any.pkg.tar.zst`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing-1.0.1-1-any.pkg.tar.zst) |
+| **Debian / Ubuntu Package** | Debian / Ubuntu / Linux Mint | [`minimalist-drawing_1.0.1_all.deb`](https://github.com/luffy3006/minimalist-drawing/releases/latest/download/minimalist-drawing_1.0.1_all.deb) |
 
 ---
 
@@ -108,7 +108,7 @@ sudo mv minimalist-drawing /usr/local/bin/
 
 #### Option A: Using the pre-built `.pkg.tar.zst` package
 ```bash
-sudo pacman -U minimalist-drawing-1.0.0-1-any.pkg.tar.zst
+sudo pacman -U minimalist-drawing-1.0.1-1-any.pkg.tar.zst
 ```
 
 #### Option B: Using the PKGBUILD
@@ -125,12 +125,12 @@ makepkg -si
 Install the `.deb` package using `apt` (recommended, resolves dependencies automatically):
 
 ```bash
-sudo apt install ./minimalist-drawing_1.0.0_all.deb
+sudo apt install ./minimalist-drawing_1.0.1_all.deb
 ```
 
 Or using `dpkg`:
 ```bash
-sudo dpkg -i minimalist-drawing_1.0.0_all.deb
+sudo dpkg -i minimalist-drawing_1.0.1_all.deb
 sudo apt-get install -f
 ```
 
@@ -197,8 +197,8 @@ python3 build_packages.py
 
 Outputs in `dist/`:
 - `dist/minimalist-drawing` (Standalone binary executable)
-- `dist/minimalist-drawing-1.0.0-1-any.pkg.tar.zst` (Arch Linux package)
-- `dist/minimalist-drawing_1.0.0_all.deb` (Debian package)
+- `dist/minimalist-drawing-1.0.1-1-any.pkg.tar.zst` (Arch Linux package)
+- `dist/minimalist-drawing_1.0.1_all.deb` (Debian package)
 
 ### Windows Executable
 To build the Windows `.exe` locally on Windows:

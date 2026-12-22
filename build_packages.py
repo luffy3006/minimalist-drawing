@@ -3,8 +3,8 @@
 Automated Build & Packaging Script for Minimalist Drawing
 Generates:
   1. Standalone compiled Linux binary (dist/minimalist-drawing)
-  2. Arch Linux package (dist/minimalist-drawing-1.0.0-1-any.pkg.tar.zst)
-  3. Debian package (dist/minimalist-drawing_1.0.0_all.deb)
+  2. Arch Linux package (dist/minimalist-drawing-1.0.1-1-any.pkg.tar.zst)
+  3. Debian package (dist/minimalist-drawing_1.0.1_all.deb)
 """
 
 import os
@@ -15,7 +15,7 @@ import tarfile
 import tempfile
 import time
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 PKG_NAME = "minimalist-drawing"
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 DIST_DIR = os.path.join(REPO_DIR, "dist")

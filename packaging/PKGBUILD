@@ -1,6 +1,6 @@
 # Maintainer: Archit <https://github.com/luffy3006>
 pkgname=minimalist-drawing
-pkgver=1.0.0
+pkgver=1.0.1
 pkgrel=1
 pkgdesc="Fast, minimalist infinite canvas drawing and scratchpad application"
 arch=('any')
