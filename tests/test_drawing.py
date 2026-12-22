@@ -158,6 +158,7 @@ class TestCanvasFeatures(unittest.TestCase):
         lasso.release(self.canvas, QPointF(20, 4), None)
 
         self.assertEqual(image.pos, QPointF(30, 24))
+        self.assertEqual(image.size, QSize(30, 40))
         self.canvas.undo_stroke()
         self.assertEqual(image.pos, QPointF(10, 20))
         self.canvas.redo_stroke()
