@@ -154,13 +154,14 @@ class TestCanvasFeatures(unittest.TestCase):
         lasso.mode = "move"
         lasso.press_pt = QPointF(0, 0)
         lasso.move(self.canvas, QPointF(12, 7), None)
-        lasso.release(self.canvas, QPointF(12, 7), None)
+        lasso.move(self.canvas, QPointF(20, 4), None)
+        lasso.release(self.canvas, QPointF(20, 4), None)
 
-        self.assertEqual(image.pos, QPointF(22, 27))
+        self.assertEqual(image.pos, QPointF(30, 24))
         self.canvas.undo_stroke()
         self.assertEqual(image.pos, QPointF(10, 20))
         self.canvas.redo_stroke()
-        self.assertEqual(image.pos, QPointF(22, 27))
+        self.assertEqual(image.pos, QPointF(30, 24))
 
     def test_pasting_does_not_mutate_clipboard_originals(self):
         QApplication.clipboard().clear()
